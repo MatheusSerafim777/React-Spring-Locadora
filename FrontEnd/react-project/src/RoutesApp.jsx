@@ -6,21 +6,41 @@ import { Diretor } from './pages/diretor/Diretor';
 import { EditarDiretor } from './pages/diretor/EditarDiretor';
 import { Classe } from './pages/classe/Classe';
 import { EditarClasse } from './pages/classe/EditarClasse';
+import { Title } from './pages/titulo/Title';
+import { EditarTitle } from './pages/titulo/EditarTitle';
+import { Item } from './pages/item/Item';
+import { EditarItem } from './pages/item/EditarItem';
+import { Socio } from './pages/socio/Socio';
+import { EditarSocio } from './pages/socio/EditarSocio';
+import { Dependente } from './pages/dependente/Dependente';
+import { EditarDependente } from './pages/dependente/EditarDependente';
 
-import { Header } from './components/Header';
+import { Sidebar } from './components/Sidebar';
 
 export function RoutesApp() {
   return (
     <BrowserRouter>
-      <Header />
-      <Routes>
-        <Route path='/' element={<Ator />} />
-        <Route path='/editarAtor' element={<EditarAtor />} />
-        <Route path='/editarDiretor' element={<EditarDiretor />} />
-        <Route path='/diretor' element={<Diretor />} />
-        <Route path='/classe' element={<Classe />} />
-        <Route path='/editarclasse' element={<EditarClasse />} />
-      </Routes>
+      <div className="flex">
+        <Sidebar />
+        <main className="flex-1 ml-64">
+          <Routes>
+            <Route path='/' element={<Ator />} />
+            <Route path='/editarAtor' element={<EditarAtor />} />
+            <Route path='/editarDiretor' element={<EditarDiretor />} />
+            <Route path='/diretor' element={<Diretor />} />
+            <Route path='/classe' element={<Classe />} />
+            <Route path='/editarclasse' element={<EditarClasse />} />
+            <Route path='/titulo' element={<Title />} />
+            <Route path='/editarTitulo' element={<EditarTitle />} />
+            <Route path='/item' element={<Item />} />
+            <Route path='/editarItem' element={<EditarItem />} />
+            <Route path='/socio' element={<Socio />} />
+            <Route path='/editarSocio' element={<EditarSocio />} />
+            <Route path='/dependente' element={<Dependente />} />
+            <Route path='/editarDependente' element={<EditarDependente />} />
+          </Routes>
+        </main>
+      </div>
     </BrowserRouter>
   );
 }

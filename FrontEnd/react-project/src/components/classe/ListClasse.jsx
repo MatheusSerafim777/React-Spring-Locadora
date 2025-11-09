@@ -1,11 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useToast } from '../Toast';
 
 export function ListClasse() {
   const navigate = useNavigate();
+  const { showToast, ToastComponent } = useToast();
   const [loading, setLoading] = useState(true);  // Estado para controlar o carregamento
   const [error, setError] = useState(null);  // Estado para controlar erros na requisição
   const [classes, setClasses] = useState([]);  // Inicializamos o estado como um array vazio  
+  
+  // Função para formatar valor em moeda brasileira
+  const formatCurrency = (value) => {
+    return Number(value).toLocaleString('pt-BR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  };
   
   useEffect(() => {
     fetchClasse();  // Chamamos a função quando o componente for montado
@@ -27,14 +37,30 @@ export function ListClasse() {
   };
 
   const handleDelete = async (idClasse) => {
+    if (!window.confirm('Tem certeza que deseja excluir esta classe?')) {
+      return;
+    }
+    
     try {
-      const response = await fetch(`http://127.0.0.1:8080/api/classe/${idClasse}`, { method: 'DELETE' }); // Substitua pela URL da sua API
+      const response = await fetch(`http://127.0.0.1:8080/api/classe/${idClasse}`, { method: 'DELETE' });
+      
       if (!response.ok) {
-        throw new Error('Falha ao Excluir Classe');
+        const errorText = await response.text();
+        
+        // Se for erro de relacionamento (status 500 com mensagem específica)
+        if (errorText.includes('relacionado') || errorText.includes('relacionada')) {
+          showToast('Não é possível excluir esta classe pois ela está relacionada a um ou mais títulos.', 'error');
+        } else {
+          showToast('Erro ao excluir classe.', 'error');
+        }
+        return;
       }
+      
+      showToast('Classe excluída com sucesso!', 'success');
       await fetchClasse();
     } catch (err) {
       console.error(err);
+      showToast('Erro ao excluir classe.', 'error');
     }
   };
 
@@ -63,7 +89,9 @@ export function ListClasse() {
   }
 
   return (
-    <div className="bg-gray-900/50 backdrop-blur border border-gray-800 rounded-lg shadow-lg overflow-hidden">
+    <>
+      {ToastComponent}
+      <div className="bg-gray-900/50 backdrop-blur border border-gray-800 rounded-lg shadow-lg overflow-hidden">
       <header className="px-6 py-4 border-b border-gray-800">
         <h2 className="text-xl font-bold text-white">Lista de Classes</h2>
       </header>
@@ -98,7 +126,7 @@ export function ListClasse() {
                   {classe.nome}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-green-400 font-medium">
-                  R$ {classe.valor},00
+                  R$ {formatCurrency(classe.valor)}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-blue-400">
                   {classe.prazo_devolucao} dias
@@ -123,5 +151,6 @@ export function ListClasse() {
         </table>
       </div>
     </div>
+    </>
   );
 }

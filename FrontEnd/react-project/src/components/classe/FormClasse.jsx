@@ -88,22 +88,26 @@ export function FormClasse() {
             type="number"
             name="valor"
             id="valor"
-            placeholder="Coloque o valor"
+            step="0.01"
+            min="0"
+            placeholder="Coloque o valor (ex: 15.50)"
             className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-600 focus:border-transparent transition-colors"
-            {...register("valor", { required: true })}
+            {...register("valor", { required: true, min: 0 })}
           />
         </div>
         <div className="space-y-2">
           <label htmlFor="prazo_devolucao" className="block text-sm font-medium text-gray-300">
-            Prazo Devolução:
+            Prazo Devolução (dias):
           </label>
           <input
             type="number"
             name="prazo_devolucao"
             id="prazo_devolucao"
-            placeholder="Coloque o prazo de devolução"
+            step="1"
+            min="0"
+            placeholder="Coloque o prazo de devolução em dias"
             className="w-full px-3 py-2 bg-gray-800 border border-gray-700 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-600 focus:border-transparent transition-colors"
-            {...register("prazo_devolucao", { required: true })}
+            {...register("prazo_devolucao", { required: true, min: 0 })}
           />
         </div>
         <button 

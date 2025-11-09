@@ -42,6 +42,12 @@ public class ClasseService {
       throw new NotFoundException("Classe id: "+id+" nao Encontrado!"); 
     }
 
+    // Verifica se a classe está relacionada a algum título
+    Classe classe = classeRepository.findById(id).get();
+    if (classe.getTitulos() != null && !classe.getTitulos().isEmpty()) {
+      throw new IllegalStateException("Não é possível excluir esta classe pois ela está relacionada a um ou mais títulos.");
+    }
+
     classeRepository.deleteById(id);
   }
 

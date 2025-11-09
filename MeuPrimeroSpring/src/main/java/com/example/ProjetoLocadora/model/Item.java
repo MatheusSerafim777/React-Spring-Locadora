@@ -1,0 +1,30 @@
+package com.example.ProjetoLocadora.model;
+
+import java.sql.Date;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(of = "id") 
+@Entity
+public class Item {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private int numSerie;
+
+    private Date datAquisicao;
+
+    private String tipoItem;
+
+    @ManyToOne
+    @JoinColumn ( name = "idTitulo", referencedColumnName = "id")
+    private Titulo idTitulo;
+}

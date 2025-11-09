@@ -66,5 +66,15 @@ public class AtorController {
       return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
     }
   }
+  
+  @GetMapping("/{id}/titulos")
+  public ResponseEntity<?> buscarTitulosDoAtor(@PathVariable long id) {
+    try {
+      Ator ator = atorService.buscarPorId(id);
+      return ResponseEntity.ok(ator.getTitulos());
+    } catch (NotFoundException e) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+  }
 
 }

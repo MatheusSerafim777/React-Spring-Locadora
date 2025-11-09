@@ -30,7 +30,7 @@ public class DiretorService {
   }
 
   public Diretor editarDiretor(Long id, Diretor diretorAtualizado) {
-    Diretor diretor = buscarPorId(id); // já lança NotFoundException se não encontrar
+    Diretor diretor = buscarPorId(id); 
     diretor.setNome(diretorAtualizado.getNome());
     return diretorRepository.save(diretor);
   }
@@ -39,6 +39,12 @@ public class DiretorService {
 
     if (!diretorRepository.existsById(id)) {
       throw new NotFoundException("diretor id: " + id + " nao Encontrado!");
+    }
+
+    // Verifica se o diretor está relacionado a algum título
+    Diretor diretor = diretorRepository.findById(id).get();
+    if (diretor.getTitulos() != null && !diretor.getTitulos().isEmpty()) {
+      throw new IllegalStateException("Não é possível excluir este diretor pois ele está relacionado a um ou mais títulos.");
     }
 
     diretorRepository.deleteById(id);

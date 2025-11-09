@@ -1,11 +1,25 @@
 package com.example.ProjetoLocadora.model;
 
+import java.util.Set;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import lombok.*;
 
+
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(of = "id") 
 @Entity
 @Table(name = "Classe")
 public class Classe {
@@ -20,42 +34,8 @@ public class Classe {
 
   private int prazo_devolucao;
 
-  public Classe(){
-  }
-
-  public Classe(Long id,String nome, double valor, int prazo_devolucao){
-    this.id = id;
-    this.nome = nome;
-    this.valor = valor;
-    this.prazo_devolucao = prazo_devolucao;
-  }
-
-  public long getId() {
-    return id;
-  }
-
-  public String getNome() {
-    return nome;
-  }
-
-  public double getValor() {
-    return valor;
-  }
-
-  public int getPrazo_devolucao() {
-    return prazo_devolucao;
-  }
-
-  public void setNome(String nome) {
-    this.nome = nome;
-  }
-
-  public void setPrazo_devolucao(int prazo_devolucao) {
-    this.prazo_devolucao = prazo_devolucao;
-  }
-
-  public void setValor(double valor) {
-    this.valor = valor;
-  }
+  @OneToMany (mappedBy = "classe",fetch = FetchType.LAZY) 
+  @JsonIgnoreProperties("classe")
+  private Set<Titulo> titulos;
 
 }
