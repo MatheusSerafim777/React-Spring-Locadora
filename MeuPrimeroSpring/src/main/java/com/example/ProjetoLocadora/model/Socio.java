@@ -26,4 +26,6 @@ public class Socio extends Cliente {
   @OneToMany(mappedBy = "socio", cascade = CascadeType.ALL, orphanRemoval = true)
   @JsonIgnoreProperties("socio")
   private List<Dependente> dependentes;
+
+  
 }

@@ -14,6 +14,8 @@ import { Socio } from './pages/socio/Socio';
 import { EditarSocio } from './pages/socio/EditarSocio';
 import { Dependente } from './pages/dependente/Dependente';
 import { EditarDependente } from './pages/dependente/EditarDependente';
+import { Locacao } from './pages/locacao/Locacao';
+import { EditarLocacao } from './pages/locacao/EditarLocacao';
 
 import { Sidebar } from './components/Sidebar';
 
@@ -38,6 +40,8 @@ export function RoutesApp() {
             <Route path='/editarSocio' element={<EditarSocio />} />
             <Route path='/dependente' element={<Dependente />} />
             <Route path='/editarDependente' element={<EditarDependente />} />
+            <Route path='/locacao' element={<Locacao />} />
+            <Route path='/editarLocacao' element={<EditarLocacao />} />
           </Routes>
         </main>
       </div>

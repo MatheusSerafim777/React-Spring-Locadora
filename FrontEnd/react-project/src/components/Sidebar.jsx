@@ -112,6 +112,20 @@ export function Sidebar() {
             >
               👥 Dependentes
             </NavLink>
+            <NavLink
+              to="/locacao"
+              className={({ isActive }) =>
+                [
+                  'px-4 py-3 rounded-lg text-sm transition-all font-medium',
+                  'text-gray-300 hover:text-white hover:bg-gray-800/70',
+                  isActive && 'bg-gray-800 text-white font-semibold ring-1 ring-gray-700'
+                ]
+                  .filter(Boolean)
+                  .join(' ')
+              }
+            >
+              📋 Locações
+            </NavLink>
           </div>
         </nav>
 

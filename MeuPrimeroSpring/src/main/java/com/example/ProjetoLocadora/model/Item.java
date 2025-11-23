@@ -1,6 +1,10 @@
 package com.example.ProjetoLocadora.model;
 
 import java.sql.Date;
+import java.util.List;
+import java.util.Set;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -27,4 +31,8 @@ public class Item {
     @ManyToOne
     @JoinColumn ( name = "idTitulo", referencedColumnName = "id")
     private Titulo idTitulo;
+
+    @OneToMany(mappedBy = "idItem") 
+    @JsonIgnoreProperties("item")
+    private Set<Locacao> locacoes;
 }

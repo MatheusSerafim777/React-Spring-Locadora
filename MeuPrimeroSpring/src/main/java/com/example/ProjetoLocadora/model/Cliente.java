@@ -1,13 +1,14 @@
 package com.example.ProjetoLocadora.model;
 
 import java.sql.Date;
+import java.util.List;
+import java.util.Set;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
-import jakarta.persistence.InheritanceType;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+
+import jakarta.persistence.*;
 import lombok.*;
 
 @Getter
@@ -17,6 +18,11 @@ import lombok.*;
 @EqualsAndHashCode(of = "id")
 @Entity
 @Inheritance(strategy = InheritanceType.JOINED)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY, property = "tipo")
+@JsonSubTypes({
+    @JsonSubTypes.Type(value = Socio.class, name = "socio"),
+    @JsonSubTypes.Type(value = Dependente.class, name = "dependente")
+})
 public abstract class Cliente{
   
   @Id
@@ -28,6 +34,8 @@ public abstract class Cliente{
   private Date dtNascimento;
   private String sexo;
   private Boolean estaAtivo;
-  
 
+  @OneToMany(mappedBy = "idCliente") 
+  @JsonIgnoreProperties("cliente")
+  private Set<Locacao> locacoes;
 }
