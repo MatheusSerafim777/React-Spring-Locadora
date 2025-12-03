@@ -12,10 +12,26 @@ export function Sidebar() {
         </div>
 
         {/* Navegação */}
-        <nav className="flex-1 p-4">
+        <nav className="flex-1 p-4 flex flex-col gap-4">
+          {/* Botão MODO CONSULTA acima dos links, com estilo de botão separado */}
+          <NavLink
+            to="/"
+            className={({ isActive }) =>
+              [
+                'w-full px-4 py-3 rounded-lg text-sm transition-all font-semibold text-center',
+                'text-white bg-blue-600 hover:bg-blue-700 ring-1 ring-blue-500',
+                isActive && 'bg-blue-700 ring-2 ring-blue-400'
+              ]
+                .filter(Boolean)
+                .join(' ')
+            }
+          >
+            MODO CONSULTA
+          </NavLink>
+
           <div className="flex flex-col gap-2">
             <NavLink
-              to="/"
+              to="/ator"
               className={({ isActive }) =>
                 [
                   'px-4 py-3 rounded-lg text-sm transition-all font-medium',
