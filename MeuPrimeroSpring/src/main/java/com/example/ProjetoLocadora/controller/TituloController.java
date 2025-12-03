@@ -106,4 +106,70 @@ public class TituloController {
     }
   }
 
+  // Caso de uso: Consultar por Nome
+  @GetMapping("/consultar/nome/{nome}")
+  public ResponseEntity<?> consultarPorNome(@PathVariable String nome) {
+    try {
+      Titulo titulo = tituloService.consultarPorNome(nome);
+      return ResponseEntity.ok(titulo);
+    } catch (NotFoundException e) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+  }
+  
+  // Busca parcial por nome
+  @GetMapping("/buscar/nome/{nome}")
+  public ResponseEntity<?> buscarPorNomeParcial(@PathVariable String nome) {
+    try {
+      List<Titulo> titulos = tituloService.buscarPorNomeParcial(nome);
+      return ResponseEntity.ok(titulos);
+    } catch (NotFoundException e) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+  }
+
+  // Caso de uso: Consultar por Categoria
+  @GetMapping("/consultar/categoria/{categoria}")
+  public ResponseEntity<?> consultarPorCategoria(@PathVariable String categoria) {
+    try {
+      List<Titulo> titulos = tituloService.consultarPorCategoria(categoria);
+      return ResponseEntity.ok(titulos);
+    } catch (NotFoundException e) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+  }
+
+  // Caso de uso: Consultar por Ator (ID)
+  @GetMapping("/consultar/ator/{atorId}")
+  public ResponseEntity<?> consultarPorAtor(@PathVariable Long atorId) {
+    try {
+      List<Titulo> titulos = tituloService.consultarPorAtor(atorId);
+      return ResponseEntity.ok(titulos);
+    } catch (NotFoundException e) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+  }
+  
+  // Caso de uso: Consultar por Nome do Ator
+  @GetMapping("/consultar/ator/nome/{nomeAtor}")
+  public ResponseEntity<?> consultarPorNomeAtor(@PathVariable String nomeAtor) {
+    try {
+      List<Titulo> titulos = tituloService.consultarPorNomeAtor(nomeAtor);
+      return ResponseEntity.ok(titulos);
+    } catch (NotFoundException e) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+  }
+  
+  // Obter quantidade de fitas disponíveis
+  @GetMapping("/{tituloId}/fitas-disponiveis")
+  public ResponseEntity<?> obterQuantidadeFitasDisponiveis(@PathVariable Long tituloId) {
+    try {
+      long quantidade = tituloService.obterQuantidadeFitasDisponiveis(tituloId);
+      return ResponseEntity.ok(quantidade);
+    } catch (NotFoundException e) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+    }
+  }
+
 }

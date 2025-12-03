@@ -39,6 +39,7 @@ export function FormSocio() {
   const handleInserir = async (data) => {
     try {
       const payload = {
+        tipo: "socio",
         numInscricao: parseInt(data.numInscricao),
         nome: data.nome,
         dtNascimento: data.dtNascimento,
@@ -72,6 +73,7 @@ export function FormSocio() {
   const handleEditar = async (data) => {
     try {
       const payload = {
+        tipo: "socio",
         numInscricao: parseInt(data.numInscricao),
         nome: data.nome,
         dtNascimento: data.dtNascimento,

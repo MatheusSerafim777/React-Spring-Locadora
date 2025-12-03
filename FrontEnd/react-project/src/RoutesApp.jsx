@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
+import { ConsultaTitulo } from './pages/consulta/ConsultaTitulo';
 import { Ator } from './pages/ator/Ator';
 import { EditarAtor } from './pages/ator/EditarAtor';
 import { Diretor } from './pages/diretor/Diretor';
@@ -26,7 +27,8 @@ export function RoutesApp() {
         <Sidebar />
         <main className="flex-1 ml-64">
           <Routes>
-            <Route path='/' element={<Ator />} />
+            <Route path='/' element={<ConsultaTitulo />} />
+            <Route path='/ator' element={<Ator />} />
             <Route path='/editarAtor' element={<EditarAtor />} />
             <Route path='/editarDiretor' element={<EditarDiretor />} />
             <Route path='/diretor' element={<Diretor />} />

@@ -52,12 +52,13 @@ export function FormDependente() {
   const handleInserir = async (data) => {
     try {
       const payload = {
+        tipo: "dependente",
         numInscricao: parseInt(data.numInscricao),
         nome: data.nome,
         dtNascimento: data.dtNascimento,
         sexo: data.sexo,
         // Status não é enviado - será definido como true no backend
-        socio: data.socio ? { id: parseInt(data.socio) } : null
+        socio: data.socio ? { id: parseInt(data.socio), tipo: "socio" } : null
       };
 
       const response = await fetch('http://127.0.0.1:8080/api/cliente/dependente', {
@@ -91,12 +92,13 @@ export function FormDependente() {
   const handleEditar = async (data) => {
     try {
       const payload = {
+        tipo: "dependente",
         numInscricao: parseInt(data.numInscricao),
         nome: data.nome,
         dtNascimento: data.dtNascimento,
         sexo: data.sexo,
         estaAtivo: data.estaAtivo === 'true',
-        socio: data.socio ? { id: parseInt(data.socio) } : null
+        socio: data.socio ? { id: parseInt(data.socio), tipo: "socio" } : null
       };
 
       const response = await fetch(`http://127.0.0.1:8080/api/cliente/dependente/${id}`, {
